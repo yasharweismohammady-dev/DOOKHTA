@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#8b5cf6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="خیاطی" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>پنل هوشمند خیاطی | لباس کردی و سخمه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.78);
+      --border: rgba(148, 163, 184, 0.22);
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.25), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(236, 72, 153, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.18), transparent 45%),
+        var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 22px 26px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      animation: fadeDown 0.55s ease-out;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.45);
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #c4b5fd, #fbcfe8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      color: #fff;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(51, 65, 85, 0.9);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(71, 85, 105, 1);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 12px;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-size {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.25));
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #cffafe;
+      padding: 9px 14px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-size:hover {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Stats & Search Bar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 46px 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: all 0.25s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.15rem;
+      opacity: 0.7;
+    }
+
+    .stats-pill {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat strong {
+      color: #c4b5fd;
+      font-size: 1.05rem;
+    }
+
+    /* Main 4-Column Table Panel */
+    .panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeUp 0.55s ease-out;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    thead th {
+      background: rgba(15, 23, 42, 0.7);
+      padding: 16px 18px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      transition: background 0.2s;
+      animation: rowIn 0.35s ease-out;
+    }
+
+    tbody tr:hover {
+      background: rgba(139, 92, 246, 0.08);
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+
+    .cell-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .cell-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    .price-cell {
+      font-weight: 700;
+      color: #34d399;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .garment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+    }
+
+    .badge.sokhme {
+      background: rgba(236, 72, 153, 0.2);
+      border-color: rgba(236, 72, 153, 0.45);
+      color: #fbcfe8;
+    }
+
+    .badge.other {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: rgba(6, 182, 212, 0.45);
+      color: #cffafe;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modals with Blur Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      padding: 24px;
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(51, 65, 85, 0.6);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Garment Type Grid */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .type-card {
+      background: rgba(51, 65, 85, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .type-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: rgba(139, 92, 246, 0.18);
+      box-shadow: 0 12px 26px rgba(139, 92, 246, 0.25);
+    }
+
+    .type-card .emoji {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .type-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .type-card .market-price {
+      font-size: 0.82rem;
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    /* Added garments list inside modal */
+    .added-list {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .added-list h4 {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+
+    .added-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(30, 41, 59, 0.75);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .added-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Measurement Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: border-color 0.2s;
+    }
+
+    .field:focus-within {
+      border-color: var(--primary);
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .formula-tag {
+      font-size: 0.7rem;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+      direction: ltr;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .calc-result {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #34d399;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 22px;
+      transition: all 0.25s;
+    }
+
+    .calc-pop {
+      animation: popCalc 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile & Call Button Enhancements */
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .call-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .call-btn:active {
+      transform: scale(0.92);
+    }
+
+    .call-btn.disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px 10px 72px;
+      }
+
+      .header {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .brand h1 {
+        font-size: 1.18rem;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+
+      table {
+        min-width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+        background: rgba(15, 23, 42, 0.45);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+
+      tbody td {
+        padding: 0;
+      }
+
+      tbody td:nth-child(1) {
+        grid-column: 1 / -1;
+      }
+
+      tbody td:nth-child(2) {
+        grid-column: 1 / -1;
+      }
+
+      tbody td:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+
+      tbody td:nth-child(4) {
+        grid-column: 1 / 2;
+        display: flex;
+        align-items: center;
+      }
+
+      tbody td:nth-child(5) {
+        grid-column: 2 / 3;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .cell-input {
+        padding: 12px 14px;
+        font-size: 1rem;
+      }
+
+      .btn-size {
+        padding: 12px 14px;
+        font-size: 0.92rem;
+      }
+
+      .modal {
+        padding: 18px 14px;
+        border-radius: 18px;
+        max-height: 94vh;
+      }
+
+      .type-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .added-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes popCalc {
+      0% { transform: scale(1); color: #67e8f9; }
+      50% { transform: scale(1.12); color: #facc15; }
+      100% { transform: scale(1); color: #34d399; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">✂️</div>
+        <div>
+          <h1>پنل هوشمند خیاطی (کردی و سخمه)</h1>
+          <p>ثبت سفارش ۴ ستونه، محاسبه انیمیشنی فرمول‌ها، قیمت‌گذاری بازار و ذخیره خودکار</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="addCustomer()">➕ مشتری جدید</button>
+        <button class="btn btn-secondary" onclick="exportBackup()">💾 دانلود بکاپ</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📂 بازیابی</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </div>
+    </header>
+
+    <!-- Search & Stats -->
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="جستجو بر اساس نام مشتری یا شماره تلفن..." oninput="renderTable()" />
+      </div>
+      <div class="stats-pill">
+        <div class="stat">👥 مشتری‌ها: <strong id="totalCustomers">0</strong></div>
+        <div class="stat">💰 جمع کل: <strong id="totalRevenue">0</strong> تومان</div>
+      </div>
+    </div>
+
+    <!-- Main 4-Row/Column Panel -->
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">نام مشتری</th>
+              <th style="width: 18%;">تلفن</th>
+              <th style="width: 30%; text-align:center;">سایز و لباس‌ها</th>
+              <th style="width: 22%;">قیمت کل (تومان)</th>
+              <th style="width: 8%; text-align:center;">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="customersBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        هنوز هیچ مشتری ثبت نشده است. روی دکمه <strong>«مشتری جدید»</strong> کلیک کنید.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Choose Garment Type -->
+  <div class="modal-backdrop" id="typeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👗 انتخاب نوع لباس برای <span id="modalCustomerName" style="color:#c4b5fd;"></span></h2>
+        <button class="close-btn" onclick="closeModal('typeModal')">×</button>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">
+        می‌توانید چندین لباس برای یک مشتری اضافه کنید. اجرت دوخت (مناسب شروع کار) به‌صورت خودکار محاسبه و جمع می‌شود:
+      </p>
+
+      <div class="type-grid">
+        <div class="type-card" onclick="openMeasureModal('kurdi')">
+          <span class="emoji">👘</span>
+          <h3>۱. لباس کردی (کراس)</h3>
+          <div class="market-price">اتحادیه: ۶۰۰,۰۰۰ تا ۷۵۰,۰۰۰ | فعلی: ۴۵۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('sokhme')">
+          <span class="emoji">🦺</span>
+          <h3>۲. سخمه (جلیقه)</h3>
+          <div class="market-price">اتحادیه: ۵۰۰,۰۰۰ تا ۷۰۰,۰۰۰ | فعلی: ۳۰۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('salte')">
+          <span class="emoji">🧥</span>
+          <h3>۳. سلطه (کت آستین‌دار)</h3>
+          <div class="market-price">اتحادیه: ۷۰۰,۰۰۰ تا ۱,۰۰۰,۰۰۰ | فعلی: ۵۰۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('pants')">
+          <span class="emoji">👖</span>
+          <h3>۴. شلوار کردی</h3>
+          <div class="market-price">اتحادیه: ۴۰۰,۰۰۰ تا ۵۰۰,۰۰۰ | فعلی: ۲۰۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('lounge_pants')">
+          <span class="emoji">🩲</span>
+          <h3>۵. شلوار راحتی</h3>
+          <div class="market-price">اتحادیه: ۳۵۰,۰۰۰ تا ۴۰۰,۰۰۰ | فعلی: ۲۰۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('zirpirahan')">
+          <span class="emoji">👗</span>
+          <h3>۶. زیرپیراهن (کوتاه/بلند)</h3>
+          <div class="market-price">اتحادیه: ۲۰۰,۰۰۰ تا ۳۰۰,۰۰۰ | فعلی: ۲۰۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('manto')">
+          <span class="emoji">🧕</span>
+          <h3>۷. مانتو / پیراهن ساده</h3>
+          <div class="market-price">اتحادیه: ۵۰۰,۰۰۰ تا ۶۰۰,۰۰۰ | فعلی: ۳۵۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('chin_dar')">
+          <span class="emoji">💃</span>
+          <h3>۸. لباس چین‌دار</h3>
+          <div class="market-price">اتحادیه: ۸۰۰,۰۰۰ تا ۱,۲۰۰,۰۰۰ | فعلی: ۶۵۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('sang_dar')">
+          <span class="emoji">✨</span>
+          <h3>۹. لباس سنگ‌دوزی / سنگ‌دار</h3>
+          <div class="market-price">اتحادیه: ۱,۲۰۰,۰۰۰ تا ۲,۰۰۰,۰۰۰ | فعلی: ۱,۰۰۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('majlesi')">
+          <span class="emoji">👑</span>
+          <h3>۱۰. لباس مجلسی / کارشده</h3>
+          <div class="market-price">اتحادیه: ۱,۰۰۰,۰۰۰ تا ۱,۸۰۰,۰۰۰ | فعلی: ۸۵۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('manto_majlesi')">
+          <span class="emoji">🧥</span>
+          <h3>۱۱. مانتو مجلسی / کتی</h3>
+          <div class="market-price">اتحادیه: ۸۵۰,۰۰۰ تا ۱,۳۰۰,۰۰۰ | فعلی: ۶۵۰,۰۰۰ تومان</div>
+        </div>
+        <div class="type-card" onclick="openMeasureModal('daman')">
+          <span class="emoji">👗</span>
+          <h3>۱۲. دامن (کلوش / پلیسه / ساده)</h3>
+          <div class="market-price">اتحادیه: ۳۵۰,۰۰۰ تا ۶۰۰,۰۰۰ | فعلی: ۲۵۰,۰۰۰ تومان</div>
+        </div>
+      </div>
+
+      <div class="added-list" id="addedGarmentsWrap">
+        <h4>لباس‌های ثبت‌شده برای این مشتری:</h4>
+        <div id="addedGarmentsList"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success" onclick="closeModal('typeModal')">✅ تایید و بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Measurement Form -->
+  <div class="modal-backdrop" id="measureModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="measureTitle">📏 اندازه‌گیری</h2>
+        <button class="close-btn" onclick="backToTypeModal()">←</button>
+      </div>
+
+      <div class="field" style="margin-bottom:16px; border-color: rgba(16,185,129,0.45);">
+        <label>
+          <span>💰 اجرت دوخت این لباس (قابل ویرایش)</span>
+          <span class="formula-tag">Market Price</span>
+        </label>
+        <input type="number" id="garmentPriceInput" placeholder="مبلغ به تومان" />
+      </div>
+
+      <div class="form-grid" id="measureFields"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="backToTypeModal()">بازگشت</button>
+        <button class="btn btn-primary" onclick="saveGarment()">💾 ذخیره این لباس و افزودن به فاکتور</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ ذخیره شد</div>
+
+  <script>
+    const MARKET_PRICES = {
+      kurdi: { label: 'لباس کردی', price: 450000, badge: '' },
+      sokhme: { label: 'سخمه', price: 300000, badge: 'sokhme' },
+      salte: { label: 'سلطه', price: 500000, badge: 'other' },
+      pants: { label: 'شلوار کردی', price: 200000, badge: 'other' },
+      lounge_pants: { label: 'شلوار راحتی', price: 200000, badge: 'other' },
+      zirpirahan: { label: 'زیرپیراهن', price: 200000, badge: 'other' },
+      manto: { label: 'مانتو / پیراهن ساده', price: 350000, badge: 'other' },
+      chin_dar: { label: 'لباس چین‌دار', price: 650000, badge: 'sokhme' },
+      sang_dar: { label: 'لباس سنگ‌دار', price: 1000000, badge: 'sokhme' },
+      majlesi: { label: 'لباس مجلسی / کارشده', price: 850000, badge: 'sokhme' },
+      manto_majlesi: { label: 'مانتو مجلسی / کتی', price: 650000, badge: 'other' },
+      daman: { label: 'دامن', price: 250000, badge: 'other' }
+    };
+
+    const FORMS = {
+      kurdi: [
+        { key: 'balatane', label: 'بلندی بالاتنه', type: 'text' },
+        { key: 'kamel', label: 'بلندی کامل', type: 'text' },
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 10) ÷ 4', calc: n => (n + 10) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 10) ÷ 4', calc: n => (n + 10) / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 10) ÷ 4', calc: n => (n + 10) / 4 },
+        { key: 'shane', label: 'تخت شانه', type: 'number', formula: 'n ÷ 2', calc: n => n / 2 },
+        { key: 'bazo', label: 'دور بازو', type: 'number', formula: 'n + 3', calc: n => n + 3 },
+        { key: 'astin', label: 'بلندی آستین', type: 'number', formula: 'n + 2', calc: n => n + 2 },
+        { key: 'moch', label: 'مچ', type: 'number', formula: 'n ÷ 2', calc: n => n / 2 },
+        { key: 'shalvar', label: 'بلندی شلوار', type: 'text' },
+        { key: 'zirpirahan_len', label: 'بلندی زیر پیراهن', type: 'text' },
+        { key: 'zirpirahan_type', label: 'نوع زیر پیراهن', type: 'text' },
+        { key: 'faghiane', label: 'نوع فقیانه', type: 'text' },
+        { key: 'yaghe', label: 'نوع یقه', type: 'text' }
+      ],
+      sokhme: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'sarshane', label: 'سرشانه', type: 'number', formula: '(n ÷ 2) - 2', calc: n => (n / 2) - 2 },
+        { key: 'len', label: 'بلندی سخمه', type: 'text' },
+        { key: 'model', label: 'مدل سخمه', type: 'text' }
+      ],
+      salte: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'sarshane', label: 'سرشانه', type: 'number', formula: 'n ÷ 2', calc: n => n / 2 },
+        { key: 'astin', label: 'بلندی آستین', type: 'number', formula: 'n + 2', calc: n => n + 2 },
+        { key: 'len', label: 'بلندی سلطه', type: 'text' },
+        { key: 'model', label: 'مدل سلطه', type: 'text' }
+      ],
+      pants: [
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: 'n ÷ 4', calc: n => n / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'len', label: 'بلندی شلوار', type: 'text' },
+        { key: 'dampa', label: 'دمپا', type: 'text' }
+      ],
+      lounge_pants: [
+        { key: 'kamar', label: 'دور کمر (کش)', type: 'number', formula: 'n ÷ 4', calc: n => n / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'len', label: 'بلندی شلوار', type: 'text' },
+        { key: 'dampa', label: 'دمپا', type: 'text' }
+      ],
+      zirpirahan: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'len', label: 'بلندی زیرپیراهن', type: 'text' },
+        { key: 'type', label: 'مدل (کوتاه / بلند / آستین‌دار)', type: 'text' }
+      ],
+      manto: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'len', label: 'قد مانتو / پیراهن', type: 'text' },
+        { key: 'astin', label: 'قد آستین', type: 'text' }
+      ],
+      chin_dar: [
+        { key: 'balatane', label: 'بلندی بالاتنه', type: 'text' },
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'damen_len', label: 'بلندی دامن چین‌دار', type: 'text' },
+        { key: 'chin_type', label: 'تعداد طبقه / مدل چین', type: 'text' },
+        { key: 'astin', label: 'بلندی آستین', type: 'number', formula: 'n + 2', calc: n => n + 2 }
+      ],
+      sang_dar: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'sarshane', label: 'سرشانه', type: 'number', formula: 'n ÷ 2', calc: n => n / 2 },
+        { key: 'len', label: 'بلندی کامل', type: 'text' },
+        { key: 'sang_note', label: 'توضیحات سنگ‌دوزی / آستر', type: 'text' }
+      ],
+      majlesi: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 4) ÷ 4', calc: n => (n + 4) / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'sarshane', label: 'سرشانه', type: 'number', formula: 'n ÷ 2', calc: n => n / 2 },
+        { key: 'len', label: 'بلندی کامل', type: 'text' },
+        { key: 'model', label: 'مدل / یقه / چاک', type: 'text' }
+      ],
+      manto_majlesi: [
+        { key: 'sine', label: 'دور سینه', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 8) ÷ 4', calc: n => (n + 8) / 4 },
+        { key: 'sarshane', label: 'سرشانه', type: 'number', formula: 'n ÷ 2', calc: n => n / 2 },
+        { key: 'astin', label: 'قد آستین', type: 'number', formula: 'n + 2', calc: n => n + 2 },
+        { key: 'len', label: 'قد مانتو', type: 'text' }
+      ],
+      daman: [
+        { key: 'kamar', label: 'دور کمر', type: 'number', formula: 'n ÷ 4', calc: n => n / 4 },
+        { key: 'basan', label: 'دور باسن', type: 'number', formula: '(n + 6) ÷ 4', calc: n => (n + 6) / 4 },
+        { key: 'len', label: 'بلندی دامن', type: 'text' },
+        { key: 'model', label: 'مدل (کلوش / پلیسه / ساده)', type: 'text' }
+      ]
+    };
+
+    let customers = JSON.parse(localStorage.getItem('tailor_kurdi_customers') || '[]');
+    let activeCustomerId = null;
+    let activeGarmentType = null;
+    let editingGarmentIdx = null;
+
+    function saveData() {
+      localStorage.setItem('tailor_kurdi_customers', JSON.stringify(customers));
+      updateStats();
+    }
+
+    function showToast(msg = '✅ تغییرات ذخیره شد') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('fa-IR');
+    }
+
+    function getCustomerTotal(c) {
+      return (c.garments || []).reduce((sum, g) => sum + Number(g.price || 0), 0);
+    }
+
+    function updateStats() {
+      document.getElementById('totalCustomers').textContent = customers.length.toLocaleString('fa-IR');
+      const total = customers.reduce((s, c) => s + getCustomerTotal(c), 0);
+      document.getElementById('totalRevenue').textContent = formatMoney(total);
+    }
+
+    function addCustomer() {
+      const newC = {
+        id: Date.now(),
+        name: '',
+        phone: '',
+        garments: []
+      };
+      customers.unshift(newC);
+      saveData();
+      renderTable();
+      showToast('➕ مشتری جدید اضافه شد');
+    }
+
+    function deleteCustomer(id) {
+      customers = customers.filter(c => c.id !== id);
+      saveData();
+      renderTable();
+      showToast('🗑️ مشتری حذف شد');
+    }
+
+    function sanitizePhone(phone) {
+      return String(phone || '').replace(/[^0-9+]/g, '');
+    }
+
+    function handlePhoneInput(id, val) {
+      updateField(id, 'phone', val);
+      const clean = sanitizePhone(val);
+      const link = document.getElementById('call_' + id);
+      if (link) {
+        link.href = 'tel:' + clean;
+        link.classList.toggle('disabled', !clean);
+      }
+    }
+
+    function updateField(id, field, val) {
+      const c = customers.find(x => x.id === id);
+      if (c) {
+        c[field] = val;
+        saveData();
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const body = document.getElementById('customersBody');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = customers.filter(c =>
+        (c.name || '').toLowerCase().includes(q) ||
+        (c.phone || '').toLowerCase().includes(q)
+      );
+
+      body.innerHTML = '';
+      if (filtered.length === 0) {
+        empty.style.display = 'block';
+        updateStats();
+        return;
+      }
+      empty.style.display = 'none';
+
+      filtered.forEach(c => {
+        const total = getCustomerTotal(c);
+        const badges = (c.garments || []).map(g => {
+          const info = MARKET_PRICES[g.type] || { label: g.type, badge: '' };
+          return `<span class="badge ${info.badge}">${info.label}</span>`;
+        }).join('');
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <input class="cell-input" type="text" placeholder="نام و نام خانوادگی" value="${c.name || ''}"
+              oninput="updateField(${c.id}, 'name', this.value)" />
+          </td>
+          <td>
+            <div class="phone-wrap">
+              <input id="phone_${c.id}" class="cell-input" type="tel" placeholder="0912..." value="${c.phone || ''}"
+                oninput="handlePhoneInput(${c.id}, this.value)" />
+              <a id="call_${c.id}" class="call-btn ${sanitizePhone(c.phone) ? '' : 'disabled'}"
+                href="tel:${sanitizePhone(c.phone)}" title="تماس با مشتری">📞</a>
+            </div>
+          </td>
+          <td style="text-align:center;">
+            <button class="btn btn-size" onclick="openTypeModal(${c.id})">
+              📏 ثبت / مدیریت سایز و لباس (${(c.garments || []).length})
+            </button>
+            <div class="garment-badges">${badges}</div>
+          </td>
+          <td>
+            <div class="price-cell">
+              <span>${formatMoney(total)} تومان</span>
+              <span class="price-hint">محاسبه خودکار از لباس‌ها</span>
+            </div>
+          </td>
+          <td style="text-align:center;">
+            <button class="btn btn-danger" onclick="deleteCustomer(${c.id})" title="حذف">🗑️</button>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+      updateStats();
+    }
+
+    function openTypeModal(customerId) {
+      activeCustomerId = customerId;
+      const c = customers.find(x => x.id === customerId);
+      document.getElementById('modalCustomerName').textContent = c?.name || 'مشتری';
+      renderAddedGarments();
+      document.getElementById('typeModal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      renderTable();
+    }
+
+    function renderAddedGarments() {
+      const c = customers.find(x => x.id === activeCustomerId);
+      const list = document.getElementById('addedGarmentsList');
+      if (!c || !c.garments || c.garments.length === 0) {
+        list.innerHTML = '<div style="color:var(--text-muted); font-size:0.86rem;">هنوز لباسی اضافه نشده است.</div>';
+        return;
+      }
+      list.innerHTML = c.garments.map((g, idx) => {
+        const info = MARKET_PRICES[g.type] || { label: g.type };
+        return `
+          <div class="added-item">
+            <div>
+              <strong>${info.label}</strong>
+              <span style="color:#34d399; font-size:0.84rem; margin-right:8px;">${formatMoney(g.price)} تومان</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.82rem;" onclick="viewEditGarment(${idx})">👁️ مشاهده / ویرایش</button>
+              <button class="btn btn-danger" onclick="removeGarment(${idx})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeGarment(idx) {
+      const c = customers.find(x => x.id === activeCustomerId);
+      if (c) {
+        c.garments.splice(idx, 1);
+        saveData();
+        renderAddedGarments();
+        renderTable();
+      }
+    }
+
+    function viewEditGarment(idx) {
+      const c = customers.find(x => x.id === activeCustomerId);
+      if (!c || !c.garments || !c.garments[idx]) return;
+      editingGarmentIdx = idx;
+      const g = c.garments[idx];
+      openMeasureModal(g.type, g);
+    }
+
+    function openMeasureModal(type, existingGarment = null) {
+      activeGarmentType = type;
+      if (!existingGarment) editingGarmentIdx = null;
+      const info = MARKET_PRICES[type];
+      document.getElementById('measureTitle').textContent = existingGarment
+        ? `👁️ مشاهده و ویرایش سایز ${info.label}`
+        : `📏 اندازه‌گیری ${info.label}`;
+      document.getElementById('garmentPriceInput').value = existingGarment ? existingGarment.price : info.price;
+
+      const container = document.getElementById('measureFields');
+      container.innerHTML = '';
+
+      FORMS[type].forEach(f => {
+        const saved = existingGarment?.measurements?.[f.key];
+        const rawVal = saved ? (saved.raw ?? '') : '';
+        const div = document.createElement('div');
+        div.className = 'field';
+        div.innerHTML = `
+          <label>
+            <span>${f.label}</span>
+            ${f.formula ? `<span class="formula-tag">${f.formula}</span>` : ''}
+          </label>
+          <input type="${f.type}" id="inp_${f.key}" value="${String(rawVal).replace(/"/g, '&quot;')}"
+            placeholder="${f.formula ? 'عدد خام (n) را وارد کنید' : 'مقدار را وارد کنید'}"
+            ${f.calc ? `oninput="handleCalc('${type}', '${f.key}', this.value)"` : ''} />
+          ${f.calc ? `<div class="calc-result" id="res_${f.key}">نتیجه: —</div>` : ''}
+        `;
+        container.appendChild(div);
+        if (f.calc && rawVal !== '' && !isNaN(rawVal)) {
+          handleCalc(type, f.key, rawVal);
+        }
+      });
+
+      document.getElementById('typeModal').classList.remove('active');
+      document.getElementById('measureModal').classList.add('active');
+    }
+
+    function handleCalc(type, key, rawVal) {
+      const fieldDef = FORMS[type].find(x => x.key === key);
+      const resEl = document.getElementById('res_' + key);
+      if (!rawVal || isNaN(rawVal)) {
+        resEl.textContent = 'نتیجه: —';
+        return;
+      }
+      const val = fieldDef.calc(parseFloat(rawVal));
+      resEl.innerHTML = `<span>نتیجه الگو:</span> <span>${val.toFixed(2).replace(/\.00$/, '')} سانتی‌متر</span>`;
+      resEl.classList.remove('calc-pop');
+      void resEl.offsetWidth;
+      resEl.classList.add('calc-pop');
+    }
+
+    function backToTypeModal() {
+      document.getElementById('measureModal').classList.remove('active');
+      renderAddedGarments();
+      document.getElementById('typeModal').classList.add('active');
+    }
+
+    function saveGarment() {
+      const c = customers.find(x => x.id === activeCustomerId);
+      if (!c) return;
+      const price = Number(document.getElementById('garmentPriceInput').value || 0);
+      const measurements = {};
+      FORMS[activeGarmentType].forEach(f => {
+        const val = document.getElementById('inp_' + f.key)?.value || '';
+        measurements[f.key] = {
+          raw: val,
+          calculated: (f.calc && val && !isNaN(val)) ? f.calc(parseFloat(val)) : null
+        };
+      });
+      const garmentObj = {
+        type: activeGarmentType,
+        price,
+        measurements,
+        createdAt: new Date().toISOString()
+      };
+      if (editingGarmentIdx !== null && c.garments[editingGarmentIdx]) {
+        c.garments[editingGarmentIdx] = garmentObj;
+        showToast('✅ سایز و قیمت با موفقیت بروزرسانی شد');
+      } else {
+        c.garments.push(garmentObj);
+        showToast('✅ لباس با موفقیت به سفارش اضافه شد');
+      }
+      editingGarmentIdx = null;
+      saveData();
+      backToTypeModal();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(customers, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tailor-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 فایل بکاپ دانلود شد');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            customers = data;
+            saveData();
+            renderTable();
+            showToast('📂 اطلاعات با موفقیت بازیابی شد');
+          }
+        } catch {
+          showToast('❌ فایل بکاپ نامعتبر است');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Initialize
+    renderTable();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+  </script>
+</body>
+</html>
